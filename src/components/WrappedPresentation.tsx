@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { type WrappedData, PERSONAS } from '../types';
-import { Github, Code, Terminal, Flame, Zap, Bug, Share2, RefreshCw, Heart, Trophy, Skull, Video, Loader2, StopCircle, FileImage } from 'lucide-react';
+import { Github, Code, Terminal, Flame, Zap, Bug, Share2, RefreshCw, Heart, Trophy, Skull, Video, Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import html2canvas from 'html2canvas';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
@@ -196,7 +196,6 @@ function IntroSlide({ data }: { data: WrappedData }) {
             label={item.label} 
             value={item.value} 
             delay={0.4 + (idx * 0.2)} 
-            isString 
           />
         ))}
       </div>
@@ -204,11 +203,7 @@ function IntroSlide({ data }: { data: WrappedData }) {
   );
 }
 
-function StatBox({ label, value, delay, isString }: { label: string, value: string | number, delay: number, isString?: boolean }) {
-  // Try to parse as number if possible for formatting, otherwise use string
-  const numValue = typeof value === 'string' ? parseFloat(value.replace(/[^0-9.-]+/g, "")) : value;
-  const isActuallyNumber = !isNaN(Number(numValue)) && !isNaN(parseFloat(value as string));
-
+function StatBox({ label, value, delay }: { label: string, value: string | number, delay: number }) {
   return (
     <motion.div 
       initial={{ scale: 0 }}
@@ -412,7 +407,7 @@ function SummarySlide({ data, onReset, onGenerateGif, isGenerating }: { data: Wr
         <div className="grid grid-cols-2 gap-4 text-left bg-black/20 p-4 rounded-xl">
             <div>
                 <div className="text-xs opacity-60">Commits</div>
-                <div className="font-bold">{data.commits}</div>
+                <div className="font-bold">{data.bigNumbers.find(b => b.label === "Total Commits")?.value || "0"}</div>
             </div>
             <div>
                 <div className="text-xs opacity-60">Top Stack</div>
@@ -420,7 +415,7 @@ function SummarySlide({ data, onReset, onGenerateGif, isGenerating }: { data: Wr
             </div>
             <div>
                 <div className="text-xs opacity-60">Coding Time</div>
-                <div className="font-bold">{data.codingTime}</div>
+                <div className="font-bold">{data.bigNumbers.find(b => b.label === "Coding Time")?.value || "0h"}</div>
             </div>
             <div>
                 <div className="text-xs opacity-60">Persona</div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Code, Terminal, Clock, Flame, Zap, Database, Cpu, Bug, ArrowRight, Plus, Trash2, ChevronUp, ChevronDown, Heart, Trophy, Skull } from 'lucide-react';
+import { Code, Terminal, Flame, Zap, Bug, ArrowRight, Plus, Trash2, ChevronUp, ChevronDown, Heart, Trophy, Skull, Cpu } from 'lucide-react';
 import { type WrappedData, PERSONAS, type TechItem } from '../types';
 import { cn } from '../lib/utils';
 
@@ -26,7 +26,12 @@ export function InputForm({ onSubmit }: InputFormProps) {
     busiestDay: "2025-11-12",
     topTools: ["VS Code", "Docker", "Postman", "Figma"],
     persona: "The Architect",
-    hotfixes: 12
+    hotfixes: {
+        sectionTitle: "O Bug que virou Feature",
+        value: 12,
+        label: "Hotfixes em Produção",
+        icon: "Bug"
+    }
   });
 
   const handleSubmit = (e: React.FormEvent) => {
