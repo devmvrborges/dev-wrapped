@@ -1,5 +1,6 @@
 {
   "name": "dev-wrapped",
+  "homepage": "https://devmvrborges.github.io/dev-wrapped",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,6 +20,7 @@
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-router-dom": "^7.11.0",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
