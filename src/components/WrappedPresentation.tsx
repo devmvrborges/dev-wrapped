@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { type WrappedData, PERSONAS } from '../types';
-import { Github, Code, Terminal, Flame, Zap, Bug, Share2, RefreshCw, Heart, Trophy, Skull, Video, Loader2 } from 'lucide-react';
+import { Github, Linkedin, Instagram, Code, Terminal, Flame, Zap, Bug, Share2, RefreshCw, Heart, Trophy, Skull, Video, Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import html2canvas from 'html2canvas';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
@@ -36,7 +36,7 @@ export function WrappedPresentation({ data, onReset }: WrappedPresentationProps)
             // but ensuring we at least wait a bit.
             await new Promise(resolve => setTimeout(resolve, FRAME_DELAY));
 
-            const element = document.getElementById('wrapped-slide-content');
+            const element = document.getElementById('wrapped-container');
             if (!element) continue;
 
             const canvas = await html2canvas(element, {
@@ -136,6 +136,8 @@ export function WrappedPresentation({ data, onReset }: WrappedPresentationProps)
       )}
 
       <div id="wrapped-container" className="h-screen w-full bg-black text-white overflow-hidden relative font-sans flex flex-col">
+        <BackgroundEffects slideIndex={currentSlide} />
+        
         {/* Progress Bar */}
         <div className="absolute top-0 left-0 w-full h-2 bg-white/10 z-50 flex no-capture">
           {slides.map((_, idx) => (
@@ -153,12 +155,12 @@ export function WrappedPresentation({ data, onReset }: WrappedPresentationProps)
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
-            id="wrapped-slide-content" // Target for html2canvas
+            id="wrapped-slide-content"
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -100 }}
             transition={{ duration: 0.5 }}
-            className="flex-1 flex items-center justify-center p-6 md:p-12"
+            className="flex-1 flex items-center justify-center p-6 md:p-12 relative z-10"
             onClick={nextSlide}
           >
             {slides[currentSlide]}
@@ -175,6 +177,66 @@ export function WrappedPresentation({ data, onReset }: WrappedPresentationProps)
   );
 }
 
+function BackgroundEffects({ slideIndex }: { slideIndex: number }) {
+  const themes = [
+    // 0: Intro - Vaporwave (Purple/Pink)
+    {
+      bg: "bg-[#120428]",
+      sky: "from-[#240046] via-[#120428] to-[#2b002b]",
+    },
+    // 1: Tech Stack - Matrix (Green/Black)
+    {
+      bg: "bg-[#000500]",
+      sky: "from-[#001100] via-[#000500] to-[#002200]",
+    },
+    // 2: Projects - Volcanic (Red/Orange)
+    {
+      bg: "bg-[#1a0500]",
+      sky: "from-[#330a00] via-[#1a0500] to-[#4d1000]",
+    },
+    // 3: Tools - Industrial (Yellow/Blue)
+    {
+      bg: "bg-[#0f172a]",
+      sky: "from-[#1e293b] via-[#0f172a] to-[#334155]",
+    },
+    // 4: Persona - Neon City (Cyan/Purple)
+    {
+      bg: "bg-[#090014]",
+      sky: "from-[#1a0033] via-[#090014] to-[#220044]",
+    },
+    // 5: Hotfix - Error (Red/Dark)
+    {
+      bg: "bg-[#110000]",
+      sky: "from-[#330000] via-[#110000] to-[#220000]",
+    },
+    // 6: Summary - Holographic (White/Blue)
+    {
+      bg: "bg-[#000810]",
+      sky: "from-[#001122] via-[#000810] to-[#002244]",
+    }
+  ];
+
+  const theme = themes[slideIndex] || themes[0];
+
+  return (
+    <div className={cn("absolute inset-0 overflow-hidden pointer-events-none transition-colors duration-1000", theme.bg)}>
+      {/* Sky Gradient */}
+      <div className={cn("absolute inset-0 bg-gradient-to-b transition-all duration-1000", theme.sky)} />
+      
+      {/* Stars */}
+      <div className="absolute inset-0" style={{ 
+          backgroundImage: 'radial-gradient(white 1px, transparent 1px)',
+          backgroundSize: '50px 50px',
+          opacity: 0.3
+      }} />
+
+      {/* Scanlines / Vignette */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%] pointer-events-none z-20 opacity-40" />
+      <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#120428]/20 to-[#000] opacity-80 z-20" />
+    </div>
+  );
+}
+
 // --- Slide Components ---
 
 function IntroSlide({ data }: { data: WrappedData }) {
@@ -185,8 +247,8 @@ function IntroSlide({ data }: { data: WrappedData }) {
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
       >
-        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-green-400">Seu 2025 em Código</h2>
-        <p className="text-xl md:text-2xl text-white/80">"Você passou mais tempo no VS Code do que dormindo."</p>
+        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-green-400">The Big Numbers in 2025</h2>
+        <p className="text-xl md:text-2xl text-white/80">"{data.introMessage}"</p>
       </motion.div>
 
       <div className="grid grid-cols-2 gap-8">
@@ -225,7 +287,7 @@ function TechStackSlide({ data }: { data: WrappedData }) {
   return (
     <div className="w-full max-w-2xl h-full flex flex-col justify-center">
       <h2 className={cn("font-bold text-center text-purple-400 shrink-0", isCompact ? "text-2xl mb-6" : "text-4xl mb-12")}>
-        Seus Gêneros Mais Tocados
+        Top Tech Stack
       </h2>
       <div className={cn("overflow-y-auto pr-2 custom-scrollbar", isCompact ? "space-y-3" : "space-y-6")}>
         {data.topLanguages.map((lang, idx) => (
@@ -267,7 +329,7 @@ function TechStackSlide({ data }: { data: WrappedData }) {
 function ProjectSlide({ data }: { data: WrappedData }) {
   return (
     <div className="text-center space-y-8 max-w-3xl">
-      <h2 className="text-2xl uppercase tracking-widest text-blue-400">Sua Música do Ano</h2>
+      <h2 className="text-2xl uppercase tracking-widest text-blue-400">repo of the year !</h2>
       
       <motion.div 
         initial={{ scale: 0.8, opacity: 0 }}
@@ -297,7 +359,7 @@ function ProjectSlide({ data }: { data: WrappedData }) {
 function ToolsSlide({ data }: { data: WrappedData }) {
   return (
     <div className="text-center max-w-3xl">
-      <h2 className="text-3xl font-bold mb-12 text-pink-400">Seus Principais Artistas</h2>
+      <h2 className="text-3xl font-bold mb-12 text-pink-400">Top tools & libs</h2>
       <div className="flex flex-wrap justify-center gap-4">
         {data.topTools.map((tool, idx) => (
           <motion.span
@@ -315,8 +377,8 @@ function ToolsSlide({ data }: { data: WrappedData }) {
         ))}
       </div>
       <p className="mt-12 text-white/50 text-lg">
-        Top Artist: <strong className="text-white">{data.topTools[0]}</strong> <br/>
-        (Você chamou essa dependência 500 vezes)
+        Top IDE: <strong className="text-white">{data.topIDE}</strong> <br/>
+        (Você passou mais tempo aqui do que na cama)
       </p>
     </div>
   );
@@ -423,7 +485,12 @@ function SummarySlide({ data, onReset, onGenerateGif, isGenerating }: { data: Wr
             </div>
         </div>
 
-        <div className="text-xs opacity-50 mt-4">generated by you</div>
+        <div className="text-xs opacity-50 mt-4 flex flex-col items-center gap-1">
+            <span>generated by you</span>
+            <a href="https://github.com/devmvrborges" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                created by @devmvrborges
+            </a>
+        </div>
       </div>
 
       <div className="flex flex-col gap-4 w-full max-w-md px-4 no-capture">
@@ -436,20 +503,42 @@ function SummarySlide({ data, onReset, onGenerateGif, isGenerating }: { data: Wr
           {isGenerating ? "Gerando GIF..." : "Baixar GIF Animado"}
         </button>
 
-        <div className="flex gap-4 justify-center">
-          <button 
-            onClick={() => alert('Feature de compartilhamento seria implementada aqui! (Gera uma imagem do card acima)')}
-            className="flex-1 bg-white text-black px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-zinc-200 transition"
+        <div className="flex gap-3 justify-center w-full">
+          <a 
+            href="https://github.com/devmvrborges" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex-1 bg-[#24292e] text-white py-3 rounded-full flex items-center justify-center hover:opacity-90 transition shadow-sm"
+            title="GitHub"
           >
-            <Share2 className="w-4 h-4" /> Compartilhar
-          </button>
-          <button 
-            onClick={onReset}
-            className="flex-1 bg-zinc-800 text-white px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-zinc-700 transition"
+            <Github className="w-5 h-5" />
+          </a>
+          <a 
+            href="https://www.linkedin.com/in/mvrborges/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex-1 bg-[#0077b5] text-white py-3 rounded-full flex items-center justify-center hover:opacity-90 transition shadow-sm"
+            title="LinkedIn"
           >
-            <RefreshCw className="w-4 h-4" /> Criar Novo
-          </button>
+            <Linkedin className="w-5 h-5" />
+          </a>
+          <a 
+            href="https://www.instagram.com/maauborges/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex-1 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white py-3 rounded-full flex items-center justify-center hover:opacity-90 transition shadow-sm"
+            title="Instagram"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
         </div>
+
+        <button 
+          onClick={onReset}
+          className="w-full bg-zinc-800 text-white px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-zinc-700 transition"
+        >
+          <RefreshCw className="w-4 h-4" /> Criar Novo
+        </button>
       </div>
     </div>
   );

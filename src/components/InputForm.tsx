@@ -10,6 +10,7 @@ interface InputFormProps {
 
 export function InputForm({ onSubmit }: InputFormProps) {
   const [formData, setFormData] = useState<WrappedData>({
+    introMessage: "Você passou mais tempo no VS Code do que dormindo.",
     bigNumbers: [
       { id: '1', label: "Total Commits", value: "1240" },
       { id: '2', label: "Total PRs", value: "85" },
@@ -31,7 +32,8 @@ export function InputForm({ onSubmit }: InputFormProps) {
         value: 12,
         label: "Hotfixes em Produção",
         icon: "Bug"
-    }
+    },
+    topIDE: "VS Code" // Default value
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -108,6 +110,25 @@ export function InputForm({ onSubmit }: InputFormProps) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-12">
+          {/* Section 0: Intro Message */}
+          <section className="space-y-4">
+             <h2 className="text-lg font-semibold flex items-center gap-2 text-[#7ee787]">
+              <Terminal className="w-5 h-5" /> Mensagem de Abertura
+            </h2>
+            <div className="bg-[#0d1117] p-3 rounded-sm border border-[#30363d]">
+                <div className="space-y-1">
+                <label className="text-xs text-[#8b949e] uppercase tracking-wider">Frase de Impacto</label>
+                <input 
+                    type="text" 
+                    value={formData.introMessage}
+                    onChange={(e) => setFormData({...formData, introMessage: e.target.value})}
+                    className="bg-[#21262d] border-[#30363d] rounded-sm p-2 w-full focus:ring-1 focus:ring-[#2f81f7] outline-none text-sm text-[#c9d1d9]"
+                    placeholder="Ex: Você passou mais tempo no VS Code do que dormindo."
+                />
+                </div>
+            </div>
+          </section>
+
           {/* Section 1: Big Numbers */}
           <section className="space-y-4">
             <h2 className="text-lg font-semibold flex items-center gap-2 text-[#7ee787]">
@@ -262,14 +283,25 @@ export function InputForm({ onSubmit }: InputFormProps) {
             <h2 className="text-lg font-semibold flex items-center gap-2 text-[#f778ba]">
               <Zap className="w-5 h-5" /> Ferramentas & Libs
             </h2>
-            <div className="bg-[#0d1117] p-4 rounded-sm border border-[#30363d]">
-              <p className="text-sm text-[#8b949e] mb-2 font-mono">Separe por vírgula</p>
-              <input 
-                value={formData.topTools.join(", ")}
-                onChange={(e) => setFormData({...formData, topTools: e.target.value.split(",").map(s => s.trim())})}
-                className="bg-[#21262d] border-[#30363d] rounded-sm p-3 w-full focus:ring-1 focus:ring-[#f778ba] outline-none text-[#c9d1d9]"
-                placeholder="React, Tailwind, Docker, ..."
-              />
+            <div className="bg-[#0d1117] p-4 rounded-sm border border-[#30363d] space-y-4">
+              <div>
+                <p className="text-sm text-[#8b949e] mb-2 font-mono">Separe por vírgula</p>
+                <input 
+                  value={formData.topTools.join(", ")}
+                  onChange={(e) => setFormData({...formData, topTools: e.target.value.split(",").map(s => s.trim())})}
+                  className="bg-[#21262d] border-[#30363d] rounded-sm p-3 w-full focus:ring-1 focus:ring-[#f778ba] outline-none text-[#c9d1d9]"
+                  placeholder="React, Tailwind, Docker, ..."
+                />
+              </div>
+              <div>
+                <p className="text-sm text-[#8b949e] mb-2 font-mono">Top IDE</p>
+                <input 
+                  value={formData.topIDE}
+                  onChange={(e) => setFormData({...formData, topIDE: e.target.value})}
+                  className="bg-[#21262d] border-[#30363d] rounded-sm p-3 w-full focus:ring-1 focus:ring-[#f778ba] outline-none text-[#c9d1d9]"
+                  placeholder="VS Code, IntelliJ, Neovim..."
+                />
+              </div>
             </div>
           </section>
 
@@ -371,6 +403,12 @@ export function InputForm({ onSubmit }: InputFormProps) {
             Gerar Retrospectiva <ArrowRight className="w-5 h-5" />
           </button>
         </form>
+
+        <footer className="mt-8 text-center text-xs text-[#8b949e]">
+          <p>
+            Created with ❤️ by <a href="https://github.com/devmvrborges" target="_blank" rel="noopener noreferrer" className="text-[#2f81f7] hover:underline">@devmvrborges</a>
+          </p>
+        </footer>
       </motion.div>
     </div>
   );

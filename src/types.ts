@@ -13,6 +13,7 @@ export interface MetricItem {
 
 export interface WrappedData {
   // 1. Abertura (Customizável)
+  introMessage: string;
   bigNumbers: MetricItem[];
   
   // 2. Tech Stack
@@ -25,6 +26,7 @@ export interface WrappedData {
   
   // 4. Tools & Libs
   topTools: string[]; // List of strings
+  topIDE: string;
   
   // 5. Persona
   persona: 'The Night Owl' | 'The Feature Factory' | 'The Architect' | 'The Automator' | 'The Bug Hunter';
