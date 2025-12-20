@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { type WrappedData, PERSONAS } from '../types';
-import { Github, Linkedin, Instagram, Code, Terminal, Flame, Zap, Bug, Share2, RefreshCw, Heart, Trophy, Skull, Video, Loader2 } from 'lucide-react';
+import { Github, Linkedin, Instagram, Code, Terminal, Flame, Zap, Bug, RefreshCw, Heart, Trophy, Skull, Video, Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import html2canvas from 'html2canvas';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
