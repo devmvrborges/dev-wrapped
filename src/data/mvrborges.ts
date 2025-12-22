@@ -1,7 +1,7 @@
 import type { WrappedData } from '../types';
 
 export const MVRBORGES_DATA: WrappedData = {
-  introMessage: "Olá, eu sou o Marcos! Confira meu ano em código.",
+  introMessage: "Olá, eu sou o Mauricio! Confira meu ano em código.",
   bigNumbers: [
     { id: 'commits', label: 'Total Commits', value: '730++' },
     { id: 'langs', label: 'Linguagens', value: '8' },

@@ -349,7 +349,12 @@ function ProjectSlide({ data }: { data: WrappedData }) {
       >
         <p className="text-lg">O dia em que você não parou:</p>
         <p className="text-3xl font-bold text-blue-300">
-          {new Date(data.busiestDay).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}
+          {(() => {
+            const date = new Date(data.busiestDay);
+            return isNaN(date.getTime()) 
+              ? data.busiestDay 
+              : date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+          })()}
         </p>
       </motion.div>
     </div>
